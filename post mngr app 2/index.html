@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Posts Manager App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Posts Manager</h1>
+
+<form id="postForm">
+    <input type="text" id="title" placeholder="Post Title" required>
+    <textarea id="body" placeholder="Post Body" required></textarea>
+    <button type="submit">Add Post</button>
+</form>
+
+<p id="successMsg"></p>
+
+<input type="text" id="search" placeholder="Search posts...">
+
+<p id="loading">Loading posts...</p>
+
+<div id="postsContainer"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
