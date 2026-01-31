@@ -3,6 +3,10 @@ const postsContainer = document.getElementById("postsContainer");
 const loadingText = document.getElementById("loading");
 const searchInput = document.getElementById("search");
 const successMsg = document.getElementById("successMsg");
+const userFilter = document.getElementById("userFilter");
+const sortTitle = document.getElementById("sortTitle");
+
+let allPosts = [];
 
 async function fetchPosts() {
     try {
@@ -12,7 +16,9 @@ async function fetchPosts() {
         if (!res.ok) throw new Error("Failed to fetch posts");
 
         const posts = await res.json();
+        allPosts = posts;
         displayPosts(posts);
+ 
         loadingText.style.display = "none";
 
     } catch (error) {
@@ -20,7 +26,7 @@ async function fetchPosts() {
     }
 }
 
-function displayPosts(posts) {
+function displayPosts(posts) { 
     postsContainer.innerHTML = "";
 
     posts.forEach(post => {
@@ -29,13 +35,38 @@ function displayPosts(posts) {
 
         div.innerHTML = `
             <h3 onclick="openPost(${post.id})">${post.title}</h3>
-            <p>${post.body}</p>
+            <p>${post.body}</p> 
         `;
 
         postsContainer.appendChild(div);
     });
 }
+function applyFilters() {
+    let filteredPosts = [...allPosts];
 
+    if (userFilter.value !== "all") {
+        filteredPosts = filteredPosts.filter(
+            post => post.userId == userFilter.value
+        );
+    }
+    const searchValue = searchInput.value.toLowerCase();
+    filteredPosts = filteredPosts.filter(post =>
+        post.title.toLowerCase().includes(searchValue) ||
+        post.body.toLowerCase().includes(searchValue)
+    );
+
+    if (sortTitle.value === "asc") {
+        filteredPosts.sort((a, b) =>
+            a.title.localeCompare(b.title)
+        );
+    } else if (sortTitle.value === "desc") {
+        filteredPosts.sort((a, b) =>
+            b.title.localeCompare(a.title)
+        );
+    }
+
+    displayPosts(filteredPosts);
+}
 function openPost(id) {
     window.location.href = `post.html?id=${id}`;
 }
@@ -47,7 +78,7 @@ document.getElementById("postForm").addEventListener("submit", async e => {
     const body = document.getElementById("body").value;
 
     try {
-        const res = await fetch(`${API_URL}/posts`, {
+        const res = await fetch(`${API_URL}/posts`, { 
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
@@ -64,16 +95,8 @@ document.getElementById("postForm").addEventListener("submit", async e => {
         successMsg.innerText = "Error creating post";
     }
 });
-
-searchInput.addEventListener("input", () => {
-    const value = searchInput.value.toLowerCase();
-    const posts = document.querySelectorAll(".post");
-
-    posts.forEach(post => {
-        post.style.display = post.innerText.toLowerCase().includes(value)
-            ? "block"
-            : "none";
-    });
-});
+    searchInput.addEventListener("input", applyFilters);
+    userFilter.addEventListener("change", applyFilters);
+    sortTitle.addEventListener("change", applyFilters);
 
 fetchPosts();

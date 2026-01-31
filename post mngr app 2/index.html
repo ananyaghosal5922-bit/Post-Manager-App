@@ -17,12 +17,26 @@
 
 <p id="successMsg"></p>
 
-<input type="text" id="search" placeholder="Search posts...">
+<input type="text" id="search" placeholder="Search posts..."> 
+
+<select id="userFilter">
+    <option value="all">All Users</option>
+    <option value="1">User 1</option>
+    <option value="2">User 2</option>
+    <option value="3">User 3</option>
+    <option value="4">User 4</option>
+    <option value="5">User 5</option>
+</select>
+
+<select id="sortTitle">
+    <option value="default">Sort by Title</option>
+    <option value="asc">Title A → Z</option>
+    <option value="desc">Title Z → A</option>
+</select>
 
 <p id="loading">Loading posts...</p>
 
 <div id="postsContainer"></div>
-
-<script src="script.js"></script>
 </body>
+<script src="script.js"></script>
 </html>
